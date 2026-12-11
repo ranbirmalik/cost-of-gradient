@@ -37,3 +37,20 @@ def exact_optimum(A, b, lam):
     rhs = A.T @ b / n
 
     return np.linalg.solve(H, rhs)
+
+
+def batch_objective(A, b, w, lam, indices):
+    return objective(A[indices], b[indices], w, lam)
+
+
+def batch_gradient(A, b, w, lam, indices):
+    A_B = A[indices]
+    b_B = b[indices]
+
+    m = len(indices)
+
+    return A_B.T @ (A_B @ w - b_B) / m + lam * w
+
+
+def sample_batch(n, m, rng, replace=True):
+    return rng.choice(n, size=m, replace=replace)

@@ -1,6 +1,10 @@
+from itertools import combinations, product
+
 import numpy as np
 
 from src.ridge import (
+    batch_gradient,
+    batch_objective,
     exact_optimum,
     full_gradient,
     hessian,
@@ -80,3 +84,56 @@ def test_rank_deficient_optimum():
     w_star = exact_optimum(A_rd, b, lam)
 
     assert np.linalg.norm(full_gradient(A_rd, b, w_star, lam)) < 1e-10
+
+
+def test_batch_gradient():
+    # Repeated index deliberately included
+    indices = np.array([0, 0, 2])
+
+    analytical = batch_gradient(A, b, w, lam, indices)
+
+    numerical = finite_difference(lambda x: batch_objective(A, b, x, lam, indices), w)
+
+    np.testing.assert_allclose(analytical, numerical, rtol=1e-6, atol=1e-8)
+
+
+def test_single_example_batch():
+    for i in range(len(b)):
+        np.testing.assert_allclose(
+            batch_gradient(A, b, w, lam, np.array([i])),
+            individual_gradient(A[i], b[i], w, lam),
+        )
+
+
+def test_full_batch():
+    indices = np.arange(len(b))
+
+    np.testing.assert_allclose(
+        batch_gradient(A, b, w, lam, indices), full_gradient(A, b, w, lam)
+    )
+
+
+def test_batch_regularisation():
+    indices = np.array([0, 0, 2])
+
+    difference = batch_gradient(A, b, w, lam, indices) - batch_gradient(
+        A, b, w, 0, indices
+    )
+
+    np.testing.assert_allclose(difference, lam * w)
+
+
+def test_unbiasedness_with_replacement():
+    batches = list(product(range(len(b)), repeat=2))
+
+    gradients = np.array([batch_gradient(A, b, w, lam, np.array(B)) for B in batches])
+
+    np.testing.assert_allclose(gradients.mean(axis=0), full_gradient(A, b, w, lam))
+
+
+def test_unbiasedness_without_replacement():
+    batches = list(combinations(range(len(b)), 2))
+
+    gradients = np.array([batch_gradient(A, b, w, lam, np.array(B)) for B in batches])
+
+    np.testing.assert_allclose(gradients.mean(axis=0), full_gradient(A, b, w, lam))
