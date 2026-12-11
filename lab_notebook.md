@@ -1,6 +1,6 @@
 # Research Lab Notebook
 
-## 2026-12-11 — NV01: Two-loss quadratic example
+## NV01: Two-loss quadratic example
 
 **Objective:** Illustrate gradient disagreement, stochastic
 fluctuations and equal-work comparisons.
