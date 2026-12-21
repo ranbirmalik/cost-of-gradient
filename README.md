@@ -57,6 +57,24 @@ foundations required for subsequent experimental investigations.
 - [Ridge regression](theory/phase_1/ridge_regression.md)
 - [Stochastic gradient estimation](theory/phase_1/stochastic_gradients.md)
 
+### Phase 2 — Synthetic data experiments
+
+- Synthetic linear regression data generation.
+- Equal-work comparison of SGD, mini-batch GD and full GD.
+- Common-grid step-size selection using independent tuning seeds.
+- Evaluation across twenty fresh seeds per method.
+
+| Investigation | Description | Status |
+|---|---|---|
+| SE01 | Step-size selection and sensitivity | Complete |
+| SE02 | Equal-work comparison | Complete |
+
+Full gradient descent achieved the lowest median objective gap
+at every positive recorded work checkpoint on the well-conditioned
+baseline problem.
+
+[Experimental methodology and results](theory/phase_2/synthetic_experiments.md)
+
 ## 3. Numerical verification
 
 | Investigation | Description | Status |
@@ -67,7 +85,8 @@ foundations required for subsequent experimental investigations.
 | NV04 | Numerical unbiasedness | Complete |
 | NV05 | Full gradient descent | Complete |
 
-All 13 automated ridge regression tests passed.
+All 17 automated tests passed, comprising 13 ridge regression
+tests and four optimisation implementation tests.
 
 The controlled synthetic datasets used in these investigations
 serve to verify the mathematical implementation. They do not
@@ -129,6 +148,10 @@ Execute from the repository root:
 python -m experiments.warmup
 python -m experiments.verify_ridge
 python -m experiments.verify_unbiasedness
+python -m experiments.synthetic_step_sizes
+python -m experiments.plot_synthetic_step_sizes
+python -m experiments.synthetic_equal_work
+python -m experiments.plot_synthetic_equal_work
 ```
 
 All experiments use documented random seeds.
@@ -136,8 +159,6 @@ Figures are generated using Matplotlib with ggplot styling.
 
 ## 7. Subsequent investigations
 
-- Equal-work comparison of batch sizes 1, 32 and n
-  on synthetic linear data.
 - Investigation using the UCI Energy Efficiency dataset.
 - Constant versus decreasing step-size schedules.
 - Further investigation of gradient covariance and variance

@@ -102,3 +102,49 @@ dataset. It verifies implementation correctness but does not
 constitute the formal Task 2 investigation.
 
 **Status:** Verified.
+
+
+## SE01 — Step-size selection and sensitivity
+
+**Objective:** Determine appropriate constant step sizes for
+each batch size using a common geometric grid.
+
+**Method:** Nine step sizes, three batch sizes and twenty tuning
+seeds per configuration, with a work budget of 204800 individual
+gradient evaluations.
+
+**Prediction:** Larger batches may permit larger stable step sizes.
+
+**Observation:** The selected step sizes were 0.0001, 0.00316228
+and 1.0 for batch sizes 1, 32 and 4096, respectively.
+Sixty of the 540 attempted runs encountered numerical divergence.
+
+**Limitation:** Selection is restricted to the prescribed grid
+and fixed final work budget.
+
+**Status:** Complete.
+
+## SE02 — Equal-work comparison
+
+**Objective:** Compare optimisation accuracy across batch sizes
+at common computational-work checkpoints.
+
+**Method:** Use the selected step sizes from SE01 and twenty
+fresh evaluation seeds per method.
+
+**Observation:** All sixty runs completed successfully.
+Final median objective gaps were approximately 7.455e-6,
+7.132e-6 and 3.473e-29 for SGD, mini-batch GD and full GD.
+
+Full GD achieved the lowest median objective gap at every
+positive recorded checkpoint.
+
+**Interpretation:** The well-conditioned Hessian favours
+rapid deterministic convergence, while constant-step-size
+stochastic methods exhibit persistent fluctuations.
+
+**Limitation:** Results are specific to a single synthetic
+dataset, with checkpoints recorded at complete epochs.
+Step sizes were selected for the final work budget.
+
+**Status:** Complete.
