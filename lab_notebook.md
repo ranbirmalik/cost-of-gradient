@@ -148,3 +148,38 @@ dataset, with checkpoints recorded at complete epochs.
 Step sizes were selected for the final work budget.
 
 **Status:** Complete.
+
+
+## RE00 — UCI Energy Efficiency benchmark
+
+**Method:** Fixed seed-42 80/20 split (614 training and 154 test
+rows), training-only feature scaling and response centring, heating
+load as the target. Exact ridge optimum found using the normal equations.
+Incomplete mini-batches average and charge their actual number of examples.
+
+**Observation:** Benchmark gradient residual approximately 8.07e-14.
+All 21 automated tests pass.
+
+## RE01 — Step-size selection
+
+**Method:** Same nine-point geometric grid for all methods, fixed
+lambda=0.01 and 50 training epochs (30,700 example gradients), with 30
+tuning seeds per configuration.
+
+**Observation:** Selected step sizes for batches 1, 32 and 614 were
+0.00316228, 0.0316228 and 0.316228. Ninety of 810 runs had numerical
+failures, and the largest full-GD step size was unstable without overflow.
+
+## RE02 — Equal-work comparison
+
+**Method:** Thirty fresh evaluation seeds per method; plot median
+and 10th–90th percentile at common work checkpoints.
+
+**Observation:** All 90 evaluation runs completed. Final median gaps
+were 0.0155244, 0.0435054 and 0.211263 for SGD, mini-batch GD and full GD.
+SGD had the lowest median gap at every positive checkpoint, reversing the
+Phase 2 ranking. Timing and a sampling-with-replacement check were reported
+separately. The result concerns optimisation on a fixed training objective,
+not held-out prediction error.
+
+**Status:** Core experiment complete.

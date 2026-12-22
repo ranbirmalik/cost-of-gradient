@@ -6,7 +6,7 @@ from src.optimizers import run_optimizer
 from src.ridge import batch_gradient
 
 
-@pytest.mark.parametrize("m", [1, 2, 8])
+@pytest.mark.parametrize("m", [1, 2, 3, 7, 8])
 def test_optimizer(m):
     A, b, _ = generate_linear_data(8, 3, 0, 1, np.random.default_rng(42))
 
@@ -50,3 +50,21 @@ def test_divergence_detection():
     assert diverged
     assert work[-1] == 4
     assert not np.all(np.isfinite(trajectory[-1]))
+
+
+def test_sampling_with_replacement():
+    A, b, _ = generate_linear_data(8, 3, 0, 1, np.random.default_rng(42))
+    w0 = np.zeros(3)
+    m, lam, gamma = 3, 0.01, 0.01
+    work, trajectory, diverged = run_optimizer(
+        A, b, lam, w0, m, gamma, 16, np.random.default_rng(123), replace=True
+    )
+    np.testing.assert_array_equal(work, [0, 8, 16])
+    rng = np.random.default_rng(123)
+    w = w0.copy()
+    for epoch in range(2):
+        indices = rng.integers(0, 8, size=8)
+        for start in range(0, 8, m):
+            w -= gamma * batch_gradient(A, b, w, lam, indices[start:start + m])
+        np.testing.assert_allclose(trajectory[epoch + 1], w)
+    assert not diverged

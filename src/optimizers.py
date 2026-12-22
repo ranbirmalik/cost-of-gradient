@@ -7,11 +7,11 @@ from src.ridge import (
 )
 
 
-def run_optimizer(A, b, lam, w0, m, gamma, W, rng):
+def run_optimizer(A, b, lam, w0, m, gamma, W, rng, *, replace=False):
     n = A.shape[0]
 
-    if not 1 <= m <= n or n % m != 0:
-        raise ValueError("Batch size must divide n.")
+    if not 1 <= m <= n:
+        raise ValueError("Batch size must be between 1 and n.")
 
     if W < 0 or W % n != 0:
         raise ValueError("Work budget must be a multiple of n.")
@@ -25,12 +25,12 @@ def run_optimizer(A, b, lam, w0, m, gamma, W, rng):
 
     with np.errstate(over="ignore", invalid="ignore"):
         for epoch in range(W // n):
-            if m == n:
+            if m == n and not replace:
                 w -= gamma * full_gradient(A, b, w, lam)
                 work += n
 
             else:
-                indices = rng.permutation(n)
+                indices = rng.integers(0, n, size=n) if replace else rng.permutation(n)
 
                 for start in range(0, n, m):
                     batch = indices[start : start + m]
@@ -42,7 +42,7 @@ def run_optimizer(A, b, lam, w0, m, gamma, W, rng):
                         g = batch_gradient(A, b, w, lam, batch)
 
                     w -= gamma * g
-                    work += m
+                    work += len(batch)
 
             checkpoints.append(work)
             trajectory.append(w.copy())

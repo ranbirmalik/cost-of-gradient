@@ -28,8 +28,8 @@ $$
 
 ## 2. Project progress
 
-The current work establishes the mathematical and computational
-foundations required for subsequent experimental investigations.
+The Core requirements of the three official project parts have been
+implemented and numerically investigated.
 
 ### Phase 0 — Mathematical warm-up
 
@@ -75,6 +75,24 @@ baseline problem.
 
 [Experimental methodology and results](theory/phase_2/synthetic_experiments.md)
 
+### Phase 3 — UCI Energy Efficiency
+
+- Heating-load ridge regression with training-only preprocessing.
+- Fixed 80/20 split; exact ridge benchmark and incomplete-batch work accounting.
+- Step-size selection and evaluation using 30 independent seeds per configuration.
+- Equal-work comparison with median and 10th–90th percentile spread.
+
+| Investigation | Description | Status |
+|---|---|---|
+| RE00 | Data preprocessing and exact ridge benchmark | Complete |
+| RE01 | Step-size selection and sensitivity | Complete |
+| RE02 | Equal-work comparison | Complete |
+
+SGD achieved the lowest median objective gap at every positive work
+checkpoint on the UCI training objective, reversing the ranking in Phase 2.
+
+[Experimental methodology and results](theory/phase_3/energy_efficiency.md)
+
 ## 3. Numerical verification
 
 | Investigation | Description | Status |
@@ -85,8 +103,8 @@ baseline problem.
 | NV04 | Numerical unbiasedness | Complete |
 | NV05 | Full gradient descent | Complete |
 
-All 17 automated tests passed, comprising 13 ridge regression
-tests and four optimisation implementation tests.
+All 21 automated tests pass, covering ridge regression, optimisation,
+incomplete batches, sampling with replacement and training-only preprocessing.
 
 The controlled synthetic datasets used in these investigations
 serve to verify the mathematical implementation. They do not
@@ -106,12 +124,17 @@ constitute the formal comparative experiments of Task 2.
 
 ![Unbiasedness verification](figures/unbiasedness_verification.png)
 
+### UCI Energy Efficiency — equal-work comparison
+
+![Energy Efficiency](figures/phase_3/RE02_equal_work.png)
+
 ## 5. Repository organisation
 
 | Directory / File | Purpose |
 |---|---|
 | `theory/` | Mathematical derivations and documentation |
 | `src/` | Reusable mathematical implementations |
+| `data/` | Original real-data CSV and source attribution in Phase 3 documentation |
 | `experiments/` | Reproducible numerical investigations |
 | `tests/` | Automated correctness tests |
 | `figures/` | Generated visualisations |
@@ -152,6 +175,7 @@ python -m experiments.synthetic_step_sizes
 python -m experiments.plot_synthetic_step_sizes
 python -m experiments.synthetic_equal_work
 python -m experiments.plot_synthetic_equal_work
+python -m experiments.energy_efficiency
 ```
 
 All experiments use documented random seeds.
@@ -159,7 +183,6 @@ Figures are generated using Matplotlib with ggplot styling.
 
 ## 7. Subsequent investigations
 
-- Investigation using the UCI Energy Efficiency dataset.
 - Constant versus decreasing step-size schedules.
 - Further investigation of gradient covariance and variance
   reduction.
