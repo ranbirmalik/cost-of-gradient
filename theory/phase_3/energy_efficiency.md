@@ -37,7 +37,9 @@ with `numpy.linalg.solve`. The benchmark objective is approximately
 4.8747501 and the gradient residual norm is $8.07\times10^{-14}$.
 The stable quadratic identity is used for objective gaps:
 
-$$F(w)-F(w^*)=\tfrac12(w-w^*)^\top H(w-w^*).$$
+```math
+F(w)-F(w^{\ast})=\tfrac12(w-w^{\ast})^\top H(w-w^{\ast}).
+```
 
 The data split indices, preprocessing statistics, benchmark and source
 hash are saved in `results/phase_3/RE00_preprocessing.npz`.

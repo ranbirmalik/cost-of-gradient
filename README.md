@@ -20,11 +20,11 @@ The central research question is:
 
 All methods minimise the same ridge regression objective:
 
-$$
+```math
 F(w)=\frac{1}{2n}\|Aw-\mathbf b\|_2^2
 +\frac{\lambda}{2}\|w\|_2^2,
 \qquad \lambda>0.
-$$
+```
 
 ## 2. Project progress
 
@@ -139,7 +139,6 @@ constitute the formal comparative experiments of Task 2.
 | `tests/` | Automated correctness tests |
 | `figures/` | Generated visualisations |
 | `results/` | Numerical output storage |
-| `reading_notes/` | Literature notes |
 | `lab_notebook.md` | Research observations and decisions |
 | `requirements.txt` | Python dependencies |
 

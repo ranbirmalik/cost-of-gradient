@@ -4,52 +4,52 @@
 
 Consider two individual loss functions without regularisation:
 
-$$
+```math
 f_1(w)=\frac12w^2,\qquad
 f_2(w)=\frac12(w-4)^2.
-$$
+```
 
 The average objective is
 
-$$
+```math
 F(w)=\frac12(f_1(w)+f_2(w))
 =\frac12(w-2)^2+2.
-$$
+```
 
 ## 2. Gradient derivation and exact optimum
 
 The individual gradients are
 
-$$
+```math
 f_1'(w)=w,\qquad f_2'(w)=w-4.
-$$
+```
 
 The full gradient is
 
-$$
+```math
 F'(w)=\frac12(f_1'(w)+f_2'(w))=w-2.
-$$
+```
 
 Since $F''(w)=1>0$, the objective is strictly
 convex and has a unique minimiser:
 
-$$
-w^*=2,\qquad F(w^*)=2.
-$$
+```math
+w^{\ast}=2,\qquad F(w^{\ast})=2.
+```
 
 The objective suboptimality is therefore
 
-$$
-F(w)-F(w^*)=\frac12(w-2)^2.
-$$
+```math
+F(w)-F(w^{\ast})=\frac12(w-2)^2.
+```
 
 ## 3. Gradient disagreement
 
 At $w=1$,
 
-$$
+```math
 f_1'(1)=1,\qquad f_2'(1)=-3,\qquad F'(1)=-1.
-$$
+```
 
 The negative full gradient points towards the optimum.
 However, the negative gradient of the first loss points
@@ -63,43 +63,43 @@ signs throughout $w\in(0,4)$.
 
 For a step size $\gamma>0$, full gradient descent gives
 
-$$
+```math
 w_{t+1}=(1-\gamma)w_t+2\gamma.
-$$
+```
 
 Single-example stochastic gradient descent gives
 
-$$
+```math
 w_{t+1}=
 \begin{cases}
 (1-\gamma)w_t, & I_t=1,\\
 (1-\gamma)w_t+4\gamma, & I_t=2.
 \end{cases}
-$$
+```
 
 ## 5. Unbiasedness
 
 For fixed $w$, let $I$ be uniformly distributed over
-$\{1,2\}$. Then
+$\lbrace 1,2\rbrace $. Then
 
-$$
+```math
 \mathbb E[f_I'(w)]
 =\frac12w+\frac12(w-4)
 =F'(w).
-$$
+```
 
 Thus, the single-example gradient is an unbiased
 estimator of the full gradient. (Something we will explicitly proven in Phase 1.)
 
 ## 6. Gradient cancellation at the optimum
 
-At $w^*=2$,
+At $w^{\ast}=2$,
 
-$$
-f_1'(w^*)=2,\qquad
-f_2'(w^*)=-2,\qquad
-F'(w^*)=0.
-$$
+```math
+f_1'(w^{\ast})=2,\qquad
+f_2'(w^{\ast})=-2,\qquad
+F'(w^{\ast})=0.
+```
 
 Although the full gradient vanishes, neither of the
 individual gradients do. Consequently, constant-step-size SGD
@@ -136,7 +136,7 @@ The experiment uses the following configuration:
 
 ### Observations
 
-1. The average objective has its unique minimum at $w^*=2$.
+1. The average objective has its unique minimum at $w^{\ast}=2$.
 
 2. Individual gradients disagree in sign over the interval $(0,4)$.
 

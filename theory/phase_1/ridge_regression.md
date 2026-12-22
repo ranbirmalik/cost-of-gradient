@@ -13,7 +13,7 @@ Let
 
 Define the design matrix and response vector as
 
-$$
+```math
 A=\begin{bmatrix}
 a_1^\top\\
 a_2^\top\\
@@ -27,36 +27,36 @@ b_2\\
 \vdots\\
 b_n
 \end{bmatrix}\in\mathbb R^n.
-$$
+```
 
 The ridge regression objective is
 
-$$
+```math
 F(w)=\frac{1}{2n}\sum_{i=1}^{n}(a_i^\top w-b_i)^2
 +\frac{\lambda}{2}\|w\|_2^2.
-$$
+```
 
 Equivalently, in matrix notation,
 
-$$
+```math
 F(w)=\frac{1}{2n}\|Aw-\mathbf b\|_2^2
 +\frac{\lambda}{2}\|w\|_2^2.
-$$
+```
 
 ## 2. Per-example decomposition
 
 Define the regularised individual loss as
 
-$$
+```math
 f_i(w)=\frac12(a_i^\top w-b_i)^2
 +\frac{\lambda}{2}\|w\|_2^2.
-$$
+```
 
 Consequently,
 
-$$
+```math
 F(w)=\frac1n\sum_{i=1}^{n}f_i(w).
-$$
+```
 
 Including the regularisation term inside each individual loss
 preserves the original objective because averaging the identical
@@ -66,93 +66,93 @@ penalty terms gives exactly one regularisation term.
 
 Define the residual
 
-$$
+```math
 r_i(w)=a_i^\top w-b_i.
-$$
+```
 
 Since
 
-$$
+```math
 \nabla r_i(w)=a_i,
-$$
+```
 
 the chain rule gives
 
-$$
+```math
 \nabla\left(\frac12r_i(w)^2\right)
 =r_i(w)a_i.
-$$
+```
 
 Furthermore,
 
-$$
+```math
 \nabla\left(\frac{\lambda}{2}w^\top w\right)
 =\lambda w.
-$$
+```
 
 Therefore,
 
-$$
+```math
 \boxed{
 \nabla f_i(w)=a_i(a_i^\top w-b_i)+\lambda w
 }
-$$
+```
 
 ## 4. Full gradient
 
 By linearity of differentiation,
 
-$$
+```math
 \begin{aligned}
 \nabla F(w)
 &=\frac1n\sum_{i=1}^{n}\nabla f_i(w)\\
 &=\frac1n\sum_{i=1}^{n}a_i(a_i^\top w-b_i)
 +\lambda w.
 \end{aligned}
-$$
+```
 
 Using the matrix representation,
 
-$$
+```math
 \boxed{
 \nabla F(w)=\frac1n A^\top(Aw-\mathbf b)+\lambda w
 }
-$$
+```
 
 Expanding this expression gives
 
-$$
+```math
 \nabla F(w)=
 \left(\frac1n A^\top A+\lambda I_d\right)w
 -\frac1n A^\top\mathbf b.
-$$
+```
 
 ## 5. Hessian and strong convexity
 
 Differentiating the full gradient yields the constant Hessian
 
-$$
+```math
 \boxed{
 H=\nabla^2F(w)=\frac1n A^\top A+\lambda I_d
 }
-$$
+```
 
 For any $v\in\mathbb R^d$,
 
-$$
+```math
 \begin{aligned}
 v^\top Hv
 &=\frac1n v^\top A^\top Av+\lambda v^\top v\\
 &=\frac1n\|Av\|_2^2+\lambda\|v\|_2^2\\
 &\geq\lambda\|v\|_2^2.
 \end{aligned}
-$$
+```
 
 Hence,
 
-$$
+```math
 H\succeq\lambda I_d\succ0.
-$$
+```
 
 Therefore, $F$ is $\lambda$-strongly convex and $H$ is
 invertible, regardless of the rank of $A$.
@@ -163,36 +163,36 @@ Regularisation thus guarantees a unique global minimiser.
 
 The first-order optimality condition is
 
-$$
-\nabla F(w^*)=0.
-$$
+```math
+\nabla F(w^{\ast})=0.
+```
 
 Substituting the full gradient,
 
-$$
-\frac1n A^\top(Aw^*-\mathbf b)+\lambda w^*=0.
-$$
+```math
+\frac1n A^\top(Aw^{\ast}-\mathbf b)+\lambda w^{\ast}=0.
+```
 
 Rearranging gives the ridge normal equations:
 
-$$
+```math
 \boxed{
-\left(\frac1n A^\top A+\lambda I_d\right)w^*
+\left(\frac1n A^\top A+\lambda I_d\right)w^{\ast}
 =\frac1n A^\top\mathbf b
 }
-$$
+```
 
 Equivalently,
 
-$$
-(A^\top A+n\lambda I_d)w^*=A^\top\mathbf b.
-$$
+```math
+(A^\top A+n\lambda I_d)w^{\ast}=A^\top\mathbf b.
+```
 
 The unique analytical solution is
 
-$$
-w^*=(A^\top A+n\lambda I_d)^{-1}A^\top\mathbf b.
-$$
+```math
+w^{\ast}=(A^\top A+n\lambda I_d)^{-1}A^\top\mathbf b.
+```
 
 For numerical computation, the linear system is solved directly
 rather than explicitly constructing the matrix inverse.
@@ -202,18 +202,18 @@ rather than explicitly constructing the matrix inverse.
 Starting from an initial parameter vector $w_0$, full gradient
 descent performs the iterative update
 
-$$
+```math
 w_{t+1}=w_t-\gamma\nabla F(w_t),
-$$
+```
 
 where $\gamma>0$ is the step size.
 
 For ridge regression,
 
-$$
+```math
 w_{t+1}=w_t-\gamma
 \left[\frac1n A^\top(Aw_t-\mathbf b)+\lambda w_t\right].
-$$
+```
 
 The exact ridge optimum provides a reference against which
 the numerical accuracy of iterative optimisation methods
@@ -224,16 +224,16 @@ can be evaluated.
 Since the ridge objective is quadratic with constant Hessian
 $H$, its Taylor expansion about the exact minimiser is exact:
 
-$$
-F(w)=F(w^*)+\nabla F(w^*)^\top(w-w^*)
-+\frac12(w-w^*)^\top H(w-w^*).
-$$
+```math
+F(w)=F(w^{\ast})+\nabla F(w^{\ast})^\top(w-w^{\ast})
++\frac12(w-w^{\ast})^\top H(w-w^{\ast}).
+```
 
-Using $\nabla F(w^*)=0$, we obtain
+Using $\nabla F(w^{\ast})=0$, we obtain
 
-$$
-F(w)-F(w^*)=\frac12(w-w^*)^\top H(w-w^*).
-$$
+```math
+F(w)-F(w^{\ast})=\frac12(w-w^{\ast})^\top H(w-w^{\ast}).
+```
 
 This expression avoids floating-point cancellation associated
 with directly subtracting nearly equal objective values.
@@ -252,7 +252,7 @@ near machine precision should be interpreted accordingly.
 - Random seed: 42
 - Initial parameter: $w_0=0$
 - Number of GD iterations: 500
-- Step size: $\gamma=1/\operatorname{tr}(H)$
+- Step size: $\gamma=1/\mathrm{tr}(H)$
 
 Since $H$ is positive definite, its trace provides an upper
 bound on its largest eigenvalue. This gives a conservative
@@ -262,8 +262,8 @@ step size for gradient descent.
 
 The computed ridge minimiser is approximately
 
-$$
-w^*=
+```math
+w^{\ast}=
 \begin{bmatrix}
 0.28306861\\
 1.11812312\\
@@ -271,7 +271,7 @@ w^*=
 0.54651878\\
 -1.79802284
 \end{bmatrix}.
-$$
+```
 
 ### Numerical results
 

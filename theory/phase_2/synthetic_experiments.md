@@ -12,17 +12,17 @@ full gradient descent, using a common ridge regression objective.
 
 Synthetic observations are generated independently according to
 
-$$
+```math
 a_i\sim\mathcal N(0,\Sigma_\rho),
 \qquad
 \Sigma_\rho=(1-\rho)I_d+\rho\mathbf1\mathbf1^\top.
-$$
+```
 
 Responses are generated using
 
-$$
+```math
 \mathbf b=Aw_{\mathrm{true}}+\sigma\varepsilon,
-$$
+```
 
 where the entries of $w_{\mathrm{true}}$ and $\varepsilon$
 are independently standard normally distributed.
@@ -45,16 +45,16 @@ The same dataset and initialisation are used throughout.
 
 Each method performs updates of the form
 
-$$
+```math
 w_{t+1}=w_t-\gamma g_{B_t}(w_t).
-$$
+```
 
 A batch of size $m$ is charged exactly $m$ individual
 gradient evaluations. Thus, after $T$ updates,
 
-$$
+```math
 W=mT.
-$$
+```
 
 Random reshuffling is performed independently at the beginning
 of each epoch for the stochastic methods. Full gradient descent
@@ -62,9 +62,9 @@ is deterministic.
 
 Objective gaps are recorded at common work checkpoints
 
-$$
-W\in\{0,n,2n,\ldots,50n\}.
-$$
+```math
+W\in\lbrace 0,n,2n,\ldots,50n\rbrace .
+```
 
 Objective-gap monitoring and computation of the reference
 minimiser are excluded from the optimisation work budget.
@@ -76,9 +76,9 @@ by solving the normal equations.
 
 Objective suboptimality is evaluated using the quadratic identity
 
-$$
-F(w)-F(w^*)=\frac12(w-w^*)^\top H(w-w^*),
-$$
+```math
+F(w)-F(w^{\ast})=\frac12(w-w^{\ast})^\top H(w-w^{\ast}),
+```
 
 avoiding cancellation near the optimum.
 
@@ -89,9 +89,9 @@ approximately $8.39\times10^{-15}$.
 
 The same geometric grid is used for every batch size:
 
-$$
-\gamma\in\{10^{-4},10^{-3.5},\ldots,10^0\}.
-$$
+```math
+\gamma\in\lbrace 10^{-4},10^{-3.5},\ldots,10^0\rbrace .
+```
 
 Each configuration is evaluated using twenty tuning seeds
 (1000–1019). The selection criterion is the lowest median

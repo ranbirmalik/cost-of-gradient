@@ -15,7 +15,7 @@ At a work budget of 100, the GD objective gap is $3.9443\times10^{-31}$
 approximately 0.685784.
 
 **Numerical refinement:** The objective gap is evaluated using
-the exact identity $F(w)-F(w^*)=\frac12(w-2)^2$ to avoid
+the exact identity $F(w)-F(w^{\ast})=\frac12(w-2)^2$ to avoid
 floating-point cancellation near the optimum.
 
 **Plotting convention:** Matplotlib with ggplot styling.
