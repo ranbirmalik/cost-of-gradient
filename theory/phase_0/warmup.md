@@ -132,7 +132,7 @@ The experiment uses the following configuration:
 - Random seed: 42
 - Sampling: uniform, with replacement
 
-![Phase 0 numerical investigation](../../figures/phase_0_warmup.png)
+![Phase 0 numerical investigation](../../figures/phase_0/phase_0_warmup.png)
 
 ### Observations
 

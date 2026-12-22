@@ -245,7 +245,7 @@ theoretical gradient components.
 These results are consistent with the analytical
 unbiasedness property under both sampling models.
 
-![Numerical verification of unbiasedness](../../figures/unbiasedness_verification.png)
+![Numerical verification of unbiasedness](../../figures/phase_1/unbiasedness_verification.png)
 
 ### Automated verification
 

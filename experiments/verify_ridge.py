@@ -106,8 +106,8 @@ fig.tight_layout()
 
 # Save figure
 
-output = Path(__file__).resolve().parents[1] / "figures"
-output.mkdir(exist_ok=True)
+output = Path(__file__).resolve().parents[1] / "figures" / "phase_1"
+output.mkdir(parents=True, exist_ok=True)
 
 fig.savefig(output / "ridge_verification.png", dpi=300, bbox_inches="tight")
 

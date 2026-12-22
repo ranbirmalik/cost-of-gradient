@@ -114,15 +114,15 @@ constitute the formal comparative experiments of Task 2.
 
 ### Two-loss quadratic example
 
-![Phase 0](figures/phase_0_warmup.png)
+![Phase 0](figures/phase_0/phase_0_warmup.png)
 
 ### Full gradient descent verification
 
-![Ridge verification](figures/ridge_verification.png)
+![Ridge verification](figures/phase_1/ridge_verification.png)
 
 ### Numerical verification of unbiasedness
 
-![Unbiasedness verification](figures/unbiasedness_verification.png)
+![Unbiasedness verification](figures/phase_1/unbiasedness_verification.png)
 
 ### UCI Energy Efficiency — equal-work comparison
 

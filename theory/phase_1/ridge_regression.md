@@ -285,7 +285,7 @@ w^{\ast}=
 | Final parameter error | $1.0134\times10^{-15}$ |
 | Final gradient norm | $5.0585\times10^{-16}$ |
 
-![Ridge regression verification](../../figures/ridge_verification.png)
+![Ridge regression verification](../../figures/phase_1/ridge_verification.png)
 
 ### Observations
 
