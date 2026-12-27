@@ -93,6 +93,19 @@ checkpoint on the UCI training objective, reversing the ranking in Phase 2.
 
 [Experimental methodology and results](theory/phase_3/energy_efficiency.md)
 
+### Supervisor follow-up — Hessian conditioning and the crossover
+
+- Controlled synthetic feature-correlation sweep at equal work.
+- Step-size retuning at every setting and a stronger stable constant-step GD benchmark.
+- Fine-grid sensitivity and independent dataset checks around the transition.
+
+The original dataset exhibits a crossover between empirical Hessian
+condition numbers 17.70 and 19.45. Across three datasets, the broader
+observed transition region is approximately 16–23. These are
+configuration-specific empirical findings, not a universal threshold.
+
+[Follow-up methodology, results and reproducibility](theory/conditioning/conditioning.md)
+
 ## 3. Numerical verification
 
 | Investigation | Description | Status |
@@ -127,6 +140,10 @@ constitute the formal comparative experiments of Task 2.
 ### UCI Energy Efficiency — equal-work comparison
 
 ![Energy Efficiency](figures/phase_3/RE02_equal_work.png)
+
+### Supervisor follow-up — conditioning sweep
+
+![Conditioning and the equal-work crossover](figures/conditioning/conditioning_sweep.png)
 
 ## 5. Repository organisation
 

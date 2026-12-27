@@ -183,3 +183,30 @@ separately. The result concerns optimisation on a fixed training objective,
 not held-out prediction error.
 
 **Status:** Core experiment complete.
+
+## CE01 — Supervisor follow-up: condition number and equal-work accuracy (27 December 2026)
+
+**Hypothesis:** Increasing Hessian conditioning through feature correlation
+may favour stochastic optimisation over full GD at fixed example-gradient work.
+
+**Method:** Retune SE01/SE02 at 15 correlations with the original data seed and
+fixed 204,800-example budget; repeat three correlations on two new dataset
+seeds. Use a 21-point common finer step-size grid near the crossover. In an
+additional sensitivity check, minimize GD's exact-arithmetic final gap over
+stable constant step sizes, then measure the gap with the original optimiser.
+
+**Observation:** The common coarse grid suggests a switch near condition numbers
+8.64–10.78, but misses better stable full-GD steps. Against the stronger
+deterministic benchmark and finer-grid stochastic runs, seed 42 changes
+winner between 17.70 and 19.45. All three datasets favour GD near 16 and a
+stochastic method near 23; near 19 the ranking is mixed.
+
+**Limitation:** Correlation also changes gradient noise and initial-error
+spectral projections. The transition is configuration-specific; the SGD versus
+mini-batch ordering need not be monotone.
+
+**Verification:** 25 saved settings; 1,500 evaluation runs, zero evaluation
+failures; exact reproduction of original SE02 trajectories; all 21 existing
+tests passed.
+
+**Status:** Follow-up complete. [Full results](theory/conditioning/conditioning.md).
